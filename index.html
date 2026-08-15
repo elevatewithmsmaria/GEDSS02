@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Social Studies Review - Civics & Government I</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            500: '#ec4899',
+                            650: '#db2777',
+                            700: '#be185d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+            .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; margin-bottom: 1.5rem; break-inside: avoid; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brand-100 selection:text-brand-700">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 text-white p-2 rounded-lg shadow">
+                    <i class="fa-solid fa-landmark text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">GED Social Studies Review</h1>
+                    <p class="text-xs text-slate-400">Civics & Government I (Foundations & Constitution)</p>
+                </div>
+            </div>
+            <div class="mt-2 sm:mt-0 flex items-center space-x-4">
+                <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">
+                    Instructor: <strong class="text-[#ec4899]">Created by Ms. Maria</strong>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- ========================================== -->
+        <!-- SCREEN 1: REGISTRATION & STUDY GUIDE      -->
+        <!-- ========================================== -->
+        <section id="screen-registration" class="space-y-6">
+            <!-- Instructions Banner -->
+            <div class="bg-white border-l-4 border-brand-500 shadow-sm rounded-r-xl p-6">
+                <div class="flex items-start space-x-4">
+                    <div class="text-brand-500 text-2xl mt-1">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 mb-2">Exam Instructions & Guidelines</h2>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-600 text-sm md:text-base">
+                            <li>Fill in your full name and official email below to unlock and start the exam.</li>
+                            <li>Complete all 35 questions within the allotted time limit of <strong class="text-slate-900">70 minutes</strong>.</li>
+                            <li>Interact with Multiple Choice, Fill in the Blank, Dropdown Selection, and Sequence/DND questions.</li>
+                            <li>Click <strong class="text-slate-900">"Print / Save as PDF"</strong> on the final results screen to save your score report.</li>
+                            <li>Upload the saved PDF report to the specific <strong class="text-slate-900">"Assignments Tab"</strong> in our Classroom.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="font-semibold text-lg"><i class="fa-solid fa-user-pen mr-2 text-brand-500"></i>Student Verification</h3>
+                    <span class="text-xs text-slate-400">Required to begin</span>
+                </div>
+                <form id="reg-form" class="p-6 md:p-8 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="student-name" class="block text-sm font-medium text-slate-700 mb-1">Full Name <span class="text-brand-500">*</span></label>
+                            <input type="text" id="student-name" required placeholder="e.g., Jane Doe" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-slate-800">
+                        </div>
+                        <div>
+                            <label for="student-email" class="block text-sm font-medium text-slate-700 mb-1">Official Email Address <span class="text-brand-500">*</span></label>
+                            <input type="email" id="student-email" required placeholder="e.g., jane.doe@student.edu" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-slate-800">
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Study Guide & Tips -->
+                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+                        <button type="button" onclick="toggleStudyGuide()" class="w-full px-5 py-3 text-left font-medium text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                            <span class="flex items-center text-brand-700">
+                                <i class="fa-solid fa-lightbulb mr-2 text-brand-500"></i>GED Social Studies Tips & Study Guide (Civics & Government)
+                            </span>
+                            <i id="guide-chevron" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                        </button>
+                        <div id="study-guide-content" class="hidden px-5 pb-5 text-sm text-slate-600 space-y-3 border-t border-slate-200 pt-3 bg-white">
+                            <p><strong>1. Don’t bring outside knowledge:</strong> If the passage doesn't mention it, don't assume it. Base your answer strictly on the text provided.</p>
+                            <p><strong>2. Eliminate the "Extreme":</strong> Answers with words like "always," "never," or "only" are usually wrong. Look for balanced, logical answers.</p>
+                            <p><strong>3. Read the Question First:</strong> Know what you are looking for (Main Idea? Inference? Evidence?) before you read the text.</p>
+                            <p><strong>4. Core Civics Concepts:</strong> Review foundational ideas such as Popular Sovereignty, Separation of Powers, Checks and Balances, Federalism, and the Rule of Law.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="submit" class="bg-brand-500 hover:bg-brand-650 text-white font-semibold px-8 py-3 rounded-lg shadow-md transition flex items-center space-x-2">
+                            <span>Start Exam</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: INTERACTIVE ASSESSMENT INTERFACE -->
+        <!-- ========================================== -->
+        <section id="screen-exam" class="hidden space-y-6">
+            <!-- Exam Header Bar -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-3 w-full md:w-auto">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <h4 id="display-student-name" class="font-bold text-slate-900 text-sm">Student Name</h4>
+                        <span id="display-student-email" class="text-xs text-slate-500">email@domain.com</span>
+                    </div>
+                </div>
+
+                <!-- Timer & Badge -->
+                <div class="flex items-center space-x-4 w-full md:w-auto justify-between md:justify-end">
+                    <span id="q-type-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        Multiple Choice
+                    </span>
+                    <div id="timer-box" class="flex items-center space-x-2 bg-slate-900 text-white px-4 py-1.5 rounded-lg text-sm font-mono shadow-inner">
+                        <i class="fa-regular fa-clock text-brand-500"></i>
+                        <span id="time-remaining">70:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-2">
+                <div class="flex justify-between items-center text-xs font-medium text-slate-600">
+                    <span id="progress-text">Question 1 of 35</span>
+                    <span id="progress-percent">2% Complete</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar-fill" class="bg-brand-500 h-2.5 rounded-full transition-all duration-300" style="width: 2.85%;"></div>
+                </div>
+            </div>
+
+            <!-- Main Question Card & Question Palette Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Question Container (Left 3 cols) -->
+                <div class="lg:col-span-3 bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 flex flex-col justify-between min-h-[450px]">
+                    <div id="question-container" class="space-y-6">
+                        <!-- Dynamically injected question content -->
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="border-t border-slate-100 pt-6 mt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <button id="prev-btn" onclick="navigateQuestion(-1)" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 transition font-medium text-sm flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Previous Question</span>
+                        </button>
+                        <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                            <button id="next-btn" onclick="navigateQuestion(1)" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-500 hover:bg-brand-650 text-white transition font-medium text-sm shadow flex items-center justify-center space-x-2">
+                                <span>Next Question</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button id="submit-exam-btn" onclick="confirmSubmitExam()" class="hidden w-full sm:w-auto px-6 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition font-medium text-sm shadow flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>Submit Exam</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Palette / Grid (Right 1 col) -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col space-y-4 h-fit">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center justify-between">
+                        <span>Question Palette</span>
+                        <span class="text-xs text-slate-500 font-normal">35 Questions</span>
+                    </h3>
+                    <div id="palette-grid" class="grid grid-cols-5 gap-2">
+                        <!-- Dynamically generated palette buttons -->
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs space-y-2 text-slate-600">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded bg-brand-500 inline-block"></span>
+                            <span>Current Question</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-400 inline-block"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+                    <button onclick="confirmSubmitExam()" class="w-full mt-2 bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-semibold tracking-wide transition shadow">
+                        Finish & Review Exam
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: RESULTS & SCORE REPORT          -->
+        <!-- ========================================== -->
+        <section id="screen-results" class="hidden space-y-8">
+            <!-- Classroom Upload Reminder Banner -->
+            <div class="no-print bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl shadow-sm flex items-start space-x-4">
+                <div class="text-amber-500 text-2xl mt-0.5">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-amber-900 text-base">Action Required: Save & Upload PDF</h3>
+                    <p class="text-amber-800 text-sm mt-0.5">
+                        Click the <strong class="underline">"Print / Save as PDF"</strong> button below to export your score report. You must upload this saved PDF to the designated <strong class="underline">"Assignments Tab"</strong> in our Classroom to receive full course credit.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Score Summary Card -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 text-center print-card">
+                <div class="inline-flex p-4 rounded-full bg-brand-50 text-brand-500 mb-4 text-3xl shadow-inner">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Exam Score Report</h2>
+                <p id="result-student-info" class="text-slate-500 text-sm mt-1">Student Name • email</p>
+                
+                <div class="my-6 flex justify-center items-baseline space-x-2">
+                    <span id="score-number" class="text-5xl font-black text-slate-900">0 / 35</span>
+                    <span class="text-xl text-slate-400 font-medium">correct</span>
+                </div>
+
+                <div class="flex justify-center items-center space-x-6 mb-6">
+                    <div>
+                        <span class="block text-xs text-slate-400 uppercase tracking-wider font-semibold">Percentage</span>
+                        <span id="score-percentage" class="text-2xl font-bold text-slate-800">0%</span>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div>
+                        <span class="block text-xs text-slate-400 uppercase tracking-wider font-semibold">Status</span>
+                        <span id="score-badge" class="px-3 py-1 rounded-full text-xs font-bold inline-block mt-1">Needs Review</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-3 no-print pt-4 border-t border-slate-100">
+                    <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-lg font-medium text-sm transition flex items-center space-x-2 shadow">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <button onclick="location.reload()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-2.5 rounded-lg font-medium text-sm transition flex items-center space-x-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Retake Test</span>
+                    </button>
+                    <button onclick="scrollToReview()" class="bg-brand-500 hover:bg-brand-650 text-white px-6 py-2.5 rounded-lg font-medium text-sm transition flex items-center space-x-2 shadow">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Review Questions</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Answer Key / Review Section -->
+            <div id="detailed-review-section" class="space-y-6 pt-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-clipboard-question mr-2 text-brand-500"></i>Detailed Answer Key & Review
+                    </h3>
+                    <span class="text-xs text-slate-500 no-print">Review all 35 questions and explanations</span>
+                </div>
+                <div id="review-list-container" class="space-y-4">
+                    <!-- Dynamically injected review cards -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>GED Social Studies Review • Civics & Government I &bull; <span class="text-[#ec4899] font-medium">Created by Ms. Maria</span></p>
+        </div>
+    </footer>
+
+
+    <!-- SUBMISSION CONFIRMATION MODAL -->
+    <div id="submit-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center text-xl font-bold mx-auto">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <div class="text-center">
+                <h3 class="text-lg font-bold text-slate-900">Ready to Submit Exam?</h3>
+                <p id="unanswered-warning" class="text-slate-600 text-sm mt-1">You have answered all 35 questions. Once submitted, you cannot change your answers.</p>
+            </div>
+            <div class="flex space-x-3 pt-2">
+                <button onclick="closeSubmitModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-lg font-medium text-sm transition">
+                    Resume Exam
+                </button>
+                <button onclick="executeSubmission()" class="flex-1 bg-brand-500 hover:bg-brand-650 text-white py-2.5 rounded-lg font-medium text-sm transition shadow">
+                    Confirm & Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // --- EXAM DATA WITH DIVERSE QUESTION TYPES (MC, FITB, Dropdown, DND) ---
+        const questionsData = [
+            // PART 1: Foundations of Government (Q1 - Q5)
+            {
+                id: 1,
+                part: "Part 1: Foundations of Government",
+                passage: "Excerpt from the Declaration of Independence (1776): \"We hold these truths to be self-evident, that all men are created equal... That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.\"",
+                prompt: "According to the text, why are governments created?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "To create a national economy." },
+                    { key: "B", text: "To secure unalienable rights." },
+                    { key: "C", text: "To protect the land from outsiders." },
+                    { key: "D", text: "To make laws that benefit the wealthy." }
+                ],
+                correctAnswer: "B",
+                explanation: "The text explicitly states that governments are instituted among men 'to secure these rights' (unalienable rights like life, liberty, and the pursuit of happiness)."
+            },
+            {
+                id: 2,
+                part: "Part 1: Foundations of Government",
+                passage: "Excerpt from the Declaration of Independence (1776): \"We hold these truths to be self-evident, that all men are created equal... That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.\"",
+                prompt: "The phrase \"consent of the governed\" is the foundation for which principle? (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Popular sovereignty" },
+                    { key: "B", text: "Federalism" },
+                    { key: "C", text: "Judicial Review" },
+                    { key: "D", text: "Executive privilege" }
+                ],
+                correctAnswer: "A",
+                explanation: "'Consent of the governed' means the authority of the government is created and sustained by the consent of its people, which is the exact definition of popular sovereignty."
+            },
+            {
+                id: 3,
+                part: "Part 1: Foundations of Government",
+                passage: "Excerpt from the Declaration of Independence (1776): \"We hold these truths to be self-evident, that all men are created equal... That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.\"",
+                prompt: "If a government fails to protect rights, what does the text suggest the people can do? (Fill in the blank: alter or ___ the government)",
+                type: "fitb",
+                correctAnswer: "abolish",
+                acceptableAnswers: ["abolish", "Abolish"],
+                explanation: "The Declaration notes that whenever any form of government becomes destructive of these ends, it is the right of the people to alter or to abolish it."
+            },
+            {
+                id: 4,
+                part: "Part 1: Foundations of Government",
+                passage: "Excerpt from the Declaration of Independence (1776): \"We hold these truths to be self-evident, that all men are created equal... That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.\"",
+                prompt: "The phrase \"all men are created equal\" implies:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Everyone has the same amount of money." },
+                    { key: "B", text: "All individuals have the same basic political value." },
+                    { key: "C", text: "Everyone is the same size and ability." },
+                    { key: "D", text: "Government must regulate all personal choices." }
+                ],
+                correctAnswer: "B",
+                explanation: "Political equality means that all individuals possess equal moral and political worth and fundamental natural rights before the law."
+            },
+            {
+                id: 5,
+                part: "Part 1: Foundations of Government",
+                passage: "Excerpt from the Declaration of Independence (1776): \"We hold these truths to be self-evident, that all men are created equal... That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed.\"",
+                prompt: "Which concept best aligns with \"Rule of Law\"?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The government can do whatever it wants." },
+                    { key: "B", text: "The government is subject to the same laws as the citizens." },
+                    { key: "C", text: "Leaders are above the law during emergencies." },
+                    { key: "D", text: "Laws only apply to the people who voted for them." }
+                ],
+                correctAnswer: "B",
+                explanation: "The Rule of Law dictates that no person or government entity is above the law; everyone is bound by established legal principles."
+            },
+
+            // PART 2: The Constitution (Q6 - Q10)
+            {
+                id: 6,
+                part: "Part 2: The Constitution (Preamble & Purpose)",
+                passage: "The Preamble to the U.S. Constitution: \"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity...\"",
+                prompt: "Who is the ultimate source of power for the U.S. government according to the Preamble?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The President." },
+                    { key: "B", text: "The States." },
+                    { key: "C", text: "\"We the People.\"" },
+                    { key: "D", text: "The Supreme Court." }
+                ],
+                correctAnswer: "C",
+                explanation: "The opening words 'We the People' establish that governmental authority is derived directly from the citizens."
+            },
+            {
+                id: 7,
+                part: "Part 2: The Constitution (Preamble & Purpose)",
+                passage: "The Preamble to the U.S. Constitution: \"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity...\"",
+                prompt: "\"Insure domestic Tranquility\" means the government is responsible for: (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Keeping peace within the country." },
+                    { key: "B", text: "Managing foreign trade." },
+                    { key: "C", text: "Declaring war." },
+                    { key: "D", text: "Ensuring everyone has a job." }
+                ],
+                correctAnswer: "A",
+                explanation: "'Domestic tranquility' refers to peace, order, and safety within the nation's borders."
+            },
+            {
+                id: 8,
+                part: "Part 2: The Constitution (Preamble & Purpose)",
+                passage: "The Preamble to the U.S. Constitution: \"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity...\"",
+                prompt: "Which goal of the Preamble relates to protecting the nation from foreign threats?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "\"establish Justice\"" },
+                    { key: "B", text: "\"promote the general Welfare\"" },
+                    { key: "C", text: "\"provide for the common defence\"" },
+                    { key: "D", text: "\"secure the Blessings of Liberty\"" }
+                ],
+                correctAnswer: "C",
+                explanation: "'Common defence' directly addresses national defense and military protection against external enemies."
+            },
+            {
+                id: 9,
+                part: "Part 2: The Constitution (Preamble & Purpose)",
+                passage: "The Preamble to the U.S. Constitution: \"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity...\"",
+                prompt: "The Preamble states the Constitution is for \"ourselves and our Posterity.\" What does this imply?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The Constitution is only for the people alive in 1787." },
+                    { key: "B", text: "The Constitution is intended to last for future generations." },
+                    { key: "C", text: "The government should prioritize the elderly." },
+                    { key: "D", text: "Only landowners are included." }
+                ],
+                correctAnswer: "B",
+                explanation: "'Posterity' refers to descendants and future generations, highlighting the enduring nature of the Constitution."
+            },
+            {
+                id: 10,
+                part: "Part 2: The Constitution (Preamble & Purpose)",
+                passage: "The Preamble to the U.S. Constitution: \"We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity...\"",
+                prompt: "What is the overall purpose of the Preamble? (Fill in the blank: To explain the ___ and authority of the Constitution)",
+                type: "fitb",
+                correctAnswer: "goals",
+                acceptableAnswers: ["goals", "Goals", "purpose", "Purpose"],
+                explanation: "The Preamble serves as the introduction outlining the fundamental purposes and guiding goals of the Constitution."
+            },
+
+            // PART 3: Constitutional Principles (Separation of Powers) (Q11 - Q15)
+            {
+                id: 11,
+                part: "Part 3: Constitutional Principles (Separation of Powers)",
+                passage: "Excerpt from Federalist No. 51 (Madison): \"The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny. ... Ambition must be made to counteract ambition.\"",
+                prompt: "Madison believes that concentrating power in one branch leads to: (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Efficiency" },
+                    { key: "B", text: "Democracy" },
+                    { key: "C", text: "Tyranny" },
+                    { key: "D", text: "Popular sovereignty" }
+                ],
+                correctAnswer: "C",
+                explanation: "Madison explicitly states that combining all powers in the same hands is 'the very definition of tyranny'."
+            },
+            {
+                id: 12,
+                part: "Part 3: Constitutional Principles (Separation of Powers)",
+                passage: "Excerpt from Federalist No. 51 (Madison): \"The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny. ... Ambition must be made to counteract ambition.\"",
+                prompt: "\"Ambition must be made to counteract ambition\" refers to:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The need for political parties." },
+                    { key: "B", text: "Checks and balances." },
+                    { key: "C", text: "The need for a king." },
+                    { key: "D", text: "The importance of voting." }
+                ],
+                correctAnswer: "B",
+                explanation: "This phrase describes the system of checks and balances where each branch's self-interest and ambition check the power of the other branches."
+            },
+            {
+                id: 13,
+                part: "Part 3: Constitutional Principles (Separation of Powers)",
+                passage: "Excerpt from Federalist No. 51 (Madison): \"The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny. ... Ambition must be made to counteract ambition.\"",
+                prompt: "Which branch is responsible for making laws?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Legislative" },
+                    { key: "B", text: "Executive" },
+                    { key: "C", text: "Judicial" },
+                    { key: "D", text: "Bureaucratic" }
+                ],
+                correctAnswer: "A",
+                explanation: "Under the separation of powers, the Legislative branch (Congress) makes laws."
+            },
+            {
+                id: 14,
+                part: "Part 3: Constitutional Principles (Separation of Powers)",
+                passage: "Excerpt from Federalist No. 51 (Madison): \"The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny. ... Ambition must be made to counteract ambition.\"",
+                prompt: "What is the primary role of the Judicial branch?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "To enforce laws." },
+                    { key: "B", text: "To pass budgets." },
+                    { key: "C", text: "To interpret laws." },
+                    { key: "D", text: "To declare war." }
+                ],
+                correctAnswer: "C",
+                explanation: "The Judicial branch evaluates and interprets laws and the Constitution."
+            },
+            {
+                id: 15,
+                part: "Part 3: Constitutional Principles (Separation of Powers)",
+                passage: "Excerpt from Federalist No. 51 (Madison): \"The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny. ... Ambition must be made to counteract ambition.\"",
+                prompt: "If the President vetoes a bill passed by Congress, this is an example of:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Separation of powers." },
+                    { key: "B", text: "Checks and balances." },
+                    { key: "C", text: "Federalism." },
+                    { key: "D", text: "Limited government." }
+                ],
+                correctAnswer: "B",
+                explanation: "A presidential veto is a classic check by the executive branch upon the legislative branch."
+            },
+
+            // PART 4: Federalism (Q16 - Q20)
+            {
+                id: 16,
+                part: "Part 4: Federalism",
+                passage: "Explanation of U.S. Federalism: \"Federalism is a system of government in which power is divided between a national government and state governments. The Constitution grants specific powers to the national government, while reserving other powers to the states.\"",
+                prompt: "Which of the following is a power held by the federal government? (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Issuing driver's licenses" },
+                    { key: "B", text: "Declaring war" },
+                    { key: "C", text: "Establishing local schools" },
+                    { key: "D", text: "Zoning laws" }
+                ],
+                correctAnswer: "B",
+                explanation: "Declaring war is an enumerated power exclusively granted to the federal government."
+            },
+            {
+                id: 17,
+                part: "Part 4: Federalism",
+                passage: "Explanation of U.S. Federalism: \"Federalism is a system of government in which power is divided between a national government and state governments. The Constitution grants specific powers to the national government, while reserving other powers to the states.\"",
+                prompt: "Why did the Framers choose a Federal system?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "To create a monarchy." },
+                    { key: "B", text: "To prevent any one level of government from having too much power." },
+                    { key: "C", text: "To ensure the national government could abolish the states." },
+                    { key: "D", text: "Because they hated the idea of local control." }
+                ],
+                correctAnswer: "B",
+                explanation: "Dividing power between national and state governments prevents tyranny and central overreach."
+            },
+            {
+                id: 18,
+                part: "Part 4: Federalism",
+                passage: "Explanation of U.S. Federalism: \"Federalism is a system of government in which power is divided between a national government and state governments. The Constitution grants specific powers to the national government, while reserving other powers to the states.\"",
+                prompt: "What is a \"Concurrent Power\"?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "A power only the states have." },
+                    { key: "B", text: "A power only the federal government has." },
+                    { key: "C", text: "A power shared by both federal and state governments (e.g., taxing)." },
+                    { key: "D", text: "A power belonging to the people." }
+                ],
+                correctAnswer: "C",
+                explanation: "Concurrent powers are shared simultaneously by both state and federal governments, such as the power to tax."
+            },
+            {
+                id: 19,
+                part: "Part 4: Federalism",
+                passage: "Explanation of U.S. Federalism: \"Federalism is a system of government in which power is divided between a national government and state governments. The Constitution grants specific powers to the national government, while reserving other powers to the states.\"",
+                prompt: "Under the U.S. Constitution, which level of government has the \"Supremacy\" in cases of conflict?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The state government." },
+                    { key: "B", text: "The city government." },
+                    { key: "C", text: "The federal government." },
+                    { key: "D", text: "The local police." }
+                ],
+                correctAnswer: "C",
+                explanation: "The Supremacy Clause (Article VI) establishes that federal law and the Constitution are the supreme law of the land."
+            },
+            {
+                id: 20,
+                part: "Part 4: Federalism",
+                passage: "Explanation of U.S. Federalism: \"Federalism is a system of government in which power is divided between a national government and state governments. The Constitution grants specific powers to the national government, while reserving other powers to the states.\"",
+                prompt: "What are \"Reserved Powers\"? (Fill in the blank: Powers kept by the states or the ___)",
+                type: "fitb",
+                correctAnswer: "people",
+                acceptableAnswers: ["people", "People"],
+                explanation: "The 10th Amendment states that powers not delegated to the federal government are reserved to the states respectively, or to the people."
+            },
+
+            // PART 5: Limited Government & Individual Rights (Q21 - Q25)
+            {
+                id: 21,
+                part: "Part 5: Limited Government & Individual Rights",
+                passage: "Excerpt from the 1st Amendment: \"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.\"",
+                prompt: "What does \"Limited Government\" mean in this context?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Congress is limited in what it can ban or control." },
+                    { key: "B", text: "The government can only exist for a few years." },
+                    { key: "C", text: "The government has no power at all." },
+                    { key: "D", text: "Congress must listen to every citizen individually." }
+                ],
+                correctAnswer: "A",
+                explanation: "The 1st Amendment explicitly places restrictions and limits on congressional power regarding fundamental civil liberties."
+            },
+            {
+                id: 22,
+                part: "Part 5: Limited Government & Individual Rights",
+                passage: "Excerpt from the 1st Amendment: \"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.\"",
+                prompt: "If you hold a peaceful protest in the park, which right are you exercising? (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Freedom of speech" },
+                    { key: "B", text: "Freedom of assembly" },
+                    { key: "C", text: "Freedom of the press" },
+                    { key: "D", text: "Right to bear arms" }
+                ],
+                correctAnswer: "B",
+                explanation: "Peaceful protesting in public spaces falls directly under the freedom of assembly."
+            },
+            {
+                id: 23,
+                part: "Part 5: Limited Government & Individual Rights",
+                passage: "Excerpt from the 1st Amendment: \"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.\"",
+                prompt: "\"Redress of grievances\" means:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Complain about the government." },
+                    { key: "B", text: "Ask the government to fix a wrong." },
+                    { key: "C", text: "Pay taxes to the government." },
+                    { key: "D", text: "Join the military." }
+                ],
+                correctAnswer: "B",
+                explanation: "Redress of grievances means the right to make a complaint to, or seek assistance from, one's government without fear of punishment."
+            },
+            {
+                id: 24,
+                part: "Part 5: Limited Government & Individual Rights",
+                passage: "Excerpt from the 1st Amendment: \"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.\"",
+                prompt: "The 1st Amendment is primarily designed to:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Protect the government from criticism." },
+                    { key: "B", text: "Give the government control over religion." },
+                    { key: "C", text: "Protect individual liberties from government interference." },
+                    { key: "D", text: "Establish the branches of government." }
+                ],
+                correctAnswer: "C",
+                explanation: "The Bill of Rights safeguards core personal freedoms and liberties from government overreach."
+            },
+            {
+                id: 25,
+                part: "Part 5: Limited Government & Individual Rights",
+                passage: "Excerpt from the 1st Amendment: \"Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.\"",
+                prompt: "Which principle is most directly illustrated by the Bill of Rights?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Separation of powers." },
+                    { key: "B", text: "Limited government." },
+                    { key: "C", text: "Federalism." },
+                    { key: "D", text: "Rule of law." }
+                ],
+                correctAnswer: "B",
+                explanation: "By placing explicit boundaries on government power over citizens, the Bill of Rights exemplifies limited government."
+            },
+
+            // PART 6: Representative Democracy (Q26 - Q30)
+            {
+                id: 26,
+                part: "Part 6: Representative Democracy",
+                passage: "Defining Representative Government: \"In a representative democracy, citizens do not vote on every single law. Instead, they elect officials to make decisions, pass laws, and manage the government on their behalf. If the officials fail to represent the people, they can be voted out in the next election.\"",
+                prompt: "How does this differ from \"Direct Democracy\"?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "In Direct Democracy, everyone votes on every law." },
+                    { key: "B", text: "In Direct Democracy, there is no government." },
+                    { key: "C", text: "Representative democracy is actually a monarchy." },
+                    { key: "D", text: "There is no difference." }
+                ],
+                correctAnswer: "A",
+                explanation: "In direct democracy, citizens directly vote on laws and policies rather than electing representatives."
+            },
+            {
+                id: 27,
+                part: "Part 6: Representative Democracy",
+                passage: "Defining Representative Government: \"In a representative democracy, citizens do not vote on every single law. Instead, they elect officials to make decisions, pass laws, and manage the government on their behalf. If the officials fail to represent the people, they can be voted out in the next election.\"",
+                prompt: "What is the main tool citizens use to hold representatives accountable? (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "Protests" },
+                    { key: "B", text: "The electoral process (voting)" },
+                    { key: "C", text: "Taxes" },
+                    { key: "D", text: "Executive orders" }
+                ],
+                correctAnswer: "B",
+                explanation: "Elections provide citizens with the peaceful democratic mechanism to replace representatives who fail to serve their interests."
+            },
+            {
+                id: 28,
+                part: "Part 6: Representative Democracy",
+                passage: "Defining Representative Government: \"In a representative democracy, citizens do not vote on every single law. Instead, they elect officials to make decisions, pass laws, and manage the government on their behalf. If the officials fail to represent the people, they can be voted out in the next election.\"",
+                prompt: "Why is representative government practical for the U.S.?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Because the country is too large and complex for everyone to vote on every law." },
+                    { key: "B", text: "Because citizens are not smart enough to vote." },
+                    { key: "C", text: "Because the President makes all the laws anyway." },
+                    { key: "D", text: "Because the Constitution requires it." }
+                ],
+                correctAnswer: "A",
+                explanation: "A representative republic scales effectively across a large population and vast geographic area."
+            },
+            {
+                id: 29,
+                part: "Part 6: Representative Democracy",
+                passage: "Defining Representative Government: \"In a representative democracy, citizens do not vote on every single law. Instead, they elect officials to make decisions, pass laws, and manage the government on their behalf. If the officials fail to represent the people, they can be voted out in the next election.\"",
+                prompt: "The term \"Consent of the Governed\" relates to representation because:",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The government is only legitimate if the people choose their leaders." },
+                    { key: "B", text: "The government is only legitimate if the people never complain." },
+                    { key: "C", text: "The government is only legitimate if there is only one party." },
+                    { key: "D", text: "Representation is unnecessary." }
+                ],
+                correctAnswer: "A",
+                explanation: "Consent is expressed when citizens freely choose representatives to govern on their behalf."
+            },
+            {
+                id: 30,
+                part: "Part 6: Representative Democracy",
+                passage: "Defining Representative Government: \"In a representative democracy, citizens do not vote on every single law. Instead, they elect officials to make decisions, pass laws, and manage the government on their behalf. If the officials fail to represent the people, they can be voted out in the next election.\"",
+                prompt: "Which term describes the process of voting for a representative?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Sovereignty" },
+                    { key: "B", text: "Election" },
+                    { key: "C", text: "Separation" },
+                    { key: "D", text: "Veto" }
+                ],
+                correctAnswer: "B",
+                explanation: "An election is the formal decision-making process by which citizens choose public officials."
+            },
+
+            // PART 7: Constitutional Application & Amendments (Q31 - Q35)
+            {
+                id: 31,
+                part: "Part 7: Constitutional Application & Amendments",
+                passage: "The Amendment Process (Article V): \"The Congress, whenever two thirds of both Houses shall deem it necessary, shall propose Amendments to this Constitution...\"",
+                prompt: "Why did the Framers include a process to amend (change) the Constitution?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "They wanted the government to change every week." },
+                    { key: "B", text: "They knew the document needed to adapt to changing times." },
+                    { key: "C", text: "They didn't think the original Constitution was any good." },
+                    { key: "D", text: "They wanted to make it impossible to change laws." }
+                ],
+                correctAnswer: "B",
+                explanation: "An amending mechanism ensures the Constitution can remain relevant and adapt to future societal changes."
+            },
+            {
+                id: 32,
+                part: "Part 7: Constitutional Application & Amendments",
+                passage: "The Amendment Process (Article V): \"The Congress, whenever two thirds of both Houses shall deem it necessary, shall propose Amendments to this Constitution...\"",
+                prompt: "The fact that the Constitution can be changed shows that: (Select from dropdown)",
+                type: "dropdown",
+                options: [
+                    { key: "A", text: "The government is limited." },
+                    { key: "B", text: "The government is flexible and not static." },
+                    { key: "C", text: "The government is absolute." },
+                    { key: "D", text: "The government is a direct democracy." }
+                ],
+                correctAnswer: "B",
+                explanation: "Flexibility through amendment ensures the founding document is a living framework rather than a rigid code."
+            },
+            {
+                id: 33,
+                part: "Part 7: Constitutional Application & Amendments",
+                passage: "The Amendment Process (Article V): \"The Congress, whenever two thirds of both Houses shall deem it necessary, shall propose Amendments to this Constitution...\"",
+                prompt: "What is the \"Rule of Law\"?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "Leaders are above the law." },
+                    { key: "B", text: "No one, including the President, is above the law." },
+                    { key: "C", text: "The law changes for everyone." },
+                    { key: "D", text: "The military is in charge of the law." }
+                ],
+                correctAnswer: "B",
+                explanation: "Rule of law means all individuals and institutions are accountable to publicly promulgated laws."
+            },
+            {
+                id: 34,
+                part: "Part 7: Constitutional Application & Amendments",
+                passage: "The Amendment Process (Article V): \"The Congress, whenever two thirds of both Houses shall deem it necessary, shall propose Amendments to this Constitution...\"",
+                prompt: "Which branch of government can propose amendments to the Constitution according to Article V?",
+                type: "mc",
+                options: [
+                    { key: "A", text: "The Legislative Branch (Congress)." },
+                    { key: "B", text: "The Executive Branch (President)." },
+                    { key: "C", text: "The Judicial Branch (Supreme Court)." },
+                    { key: "D", text: "The Bureaucracy." }
+                ],
+                correctAnswer: "A",
+                explanation: "Article V grants Congress the power to propose amendments with a two-thirds vote in both houses."
+            },
+            {
+                id: 35,
+                part: "Part 7: Constitutional Application & Amendments",
+                passage: "The Amendment Process & Legislative Steps: \"A bill must follow a precise sequence from introduction to executive approval before becoming law.\"",
+                prompt: "Drag & Drop / Reordering Sequence (DND): Arrange the following steps of passing a bill into law in the correct chronological order (1st to 4th) using the move buttons or drag and drop.",
+                type: "dnd",
+                items: [
+                    "A bill is introduced by a member of Congress.",
+                    "The bill is debated and voted on in committees and floor chambers.",
+                    "Both houses of Congress pass the final reconciled version of the bill.",
+                    "The President signs or vetoes the bill."
+                ],
+                correctSequence: [
+                    "A bill is introduced by a member of Congress.",
+                    "The bill is debated and voted on in committees and floor chambers.",
+                    "Both houses of Congress pass the final reconciled version of the bill.",
+                    "The President signs or vetoes the bill."
+                ],
+                explanation: "The correct legislative sequence starts with introduction, moves through committee debate and voting, passes both houses of Congress, and finally reaches the President's desk for signature or veto."
+            }
+        ];
+
+        // --- APPLICATION STATE ---
+        let studentName = "";
+        let studentEmail = "";
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // key: questionId, value: user's answer
+        let timerInterval = null;
+        let totalSecondsRemaining = 70 * 60; // 70 minutes
+
+        // --- STUDY GUIDE ACCORDION TOGGLE ---
+        function toggleStudyGuide() {
+            const content = document.getElementById("study-guide-content");
+            const chevron = document.getElementById("guide-chevron");
+            content.classList.toggle("hidden");
+            chevron.classList.toggle("rotate-180");
+        }
+
+        // --- REGISTRATION FORM SUBMISSION ---
+        document.getElementById("reg-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("student-name").value.trim();
+            const emailInput = document.getElementById("student-email").value.trim();
+
+            if (!nameInput || !emailInput) {
+                alert("Please fill in both your full name and email address.");
+                return;
+            }
+
+            studentName = nameInput;
+            studentEmail = emailInput;
+
+            document.getElementById("display-student-name").textContent = studentName;
+            document.getElementById("display-student-email").textContent = studentEmail;
+
+            document.getElementById("screen-registration").classList.add("hidden");
+            document.getElementById("screen-exam").classList.remove("hidden");
+
+            initExam();
+        });
+
+        // --- EXAM INITIALIZATION & TIMER ---
+        function initExam() {
+            // Initialize default order for DND questions if not already set
+            questionsData.forEach(q => {
+                if (q.type === "dnd" && !userAnswers[q.id]) {
+                    // Shuffle or set initial sequence (here we set a clone of items)
+                    userAnswers[q.id] = [...q.items]; 
+                }
+            });
+
+            renderQuestionPalette();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                totalSecondsRemaining--;
+                let minutes = Math.floor(totalSecondsRemaining / 60);
+                let seconds = totalSecondsRemaining % 60;
+
+                document.getElementById("time-remaining").textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (totalSecondsRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! Your exam will now be automatically submitted.");
+                    executeSubmission();
+                }
+            }, 1000);
+        }
+
+        // --- RENDER QUESTION PALETTE ---
+        function renderQuestionPalette() {
+            const grid = document.getElementById("palette-grid");
+            grid.innerHTML = "";
+
+            questionsData.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `palette-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.className = "h-9 rounded-lg text-xs font-semibold transition border flex items-center justify-center ";
+
+                updatePaletteBtnStyle(idx, btn);
+
+                btn.onclick = () => {
+                    currentQuestionIndex = idx;
+                    loadQuestion(currentQuestionIndex);
+                };
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function updatePaletteBtnStyle(idx, btn = null) {
+            const targetBtn = btn || document.getElementById(`palette-btn-${idx}`);
+            if (!targetBtn) return;
+
+            const qId = questionsData[idx].id;
+            const ans = userAnswers[qId];
+            let isAnswered = false;
+            if (ans !== undefined && ans !== "") {
+                if (Array.isArray(ans)) isAnswered = true;
+                else if (typeof ans === 'string' && ans.trim().length > 0) isAnswered = true;
+            }
+
+            const isCurrent = idx === currentQuestionIndex;
+
+            if (isCurrent) {
+                targetBtn.className = "h-9 rounded-lg text-xs font-semibold transition border bg-brand-500 text-white border-brand-500 shadow-sm";
+            } else if (isAnswered) {
+                targetBtn.className = "h-9 rounded-lg text-xs font-semibold transition border bg-emerald-50 text-emerald-700 border-emerald-300";
+            } else {
+                targetBtn.className = "h-9 rounded-lg text-xs font-semibold transition border bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+            }
+        }
+
+        // --- LOAD QUESTION INTO INTERFACE ---
+        function loadQuestion(idx) {
+            currentQuestionIndex = idx;
+            const q = questionsData[idx];
+
+            let typeLabel = "Multiple Choice";
+            if (q.type === "dropdown") typeLabel = "Dropdown Selection";
+            if (q.type === "fitb") typeLabel = "Fill in the Blank";
+            if (q.type === "dnd") typeLabel = "Drag & Drop Sequence";
+
+            document.getElementById("q-type-badge").textContent = typeLabel;
+            document.getElementById("progress-text").textContent = `Question ${idx + 1} of ${questionsData.length} (${q.part})`;
+            
+            const percent = Math.round(((idx + 1) / questionsData.length) * 100);
+            document.getElementById("progress-percent").textContent = `${percent}% Complete`;
+            document.getElementById("progress-bar-fill").style.width = `${percent}%`;
+
+            const container = document.getElementById("question-container");
+            let html = `
+                <div class="space-y-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 italic">
+                        <strong class="not-italic text-xs uppercase tracking-wider text-brand-600 block mb-1">Passage / Context:</strong>
+                        ${q.passage}
+                    </div>
+                    <h3 class="text-base md:text-lg font-bold text-slate-900">
+                        <span class="text-brand-500 mr-2">${idx + 1}.</span>${q.prompt}
+                    </h3>
+            `;
+
+            // 1. MULTIPLE CHOICE
+            if (q.type === "mc") {
+                html += `<div class="space-y-3 pt-2">`;
+                q.options.forEach(opt => {
+                    const isChecked = userAnswers[q.id] === opt.key ? "checked" : "";
+                    const selectedClass = isChecked ? "border-brand-500 bg-brand-50 text-brand-900 shadow-sm" : "border-slate-200 hover:bg-slate-50 text-slate-800";
+                    
+                    html += `
+                        <label class="flex items-center p-3.5 rounded-xl border ${selectedClass} cursor-pointer transition">
+                            <input type="radio" name="question-${q.id}" value="${opt.key}" ${isChecked} onchange="saveAnswer(${q.id}, '${opt.key}')" class="w-4 h-4 text-brand-500 focus:ring-brand-500 border-slate-300">
+                            <span class="ml-3 font-semibold text-sm w-6 text-slate-500">${opt.key})</span>
+                            <span class="text-sm font-medium">${opt.text}</span>
+                        </label>
+                    `;
+                });
+                html += `</div>`;
+            } 
+            // 2. DROPDOWN SELECTION
+            else if (q.type === "dropdown") {
+                const currentVal = userAnswers[q.id] || "";
+                html += `
+                    <div class="pt-2">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Select your answer:</label>
+                        <select onchange="saveAnswer(${q.id}, this.value)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm bg-white font-medium text-slate-800 shadow-sm">
+                            <option value="">-- Choose an option --</option>
+                `;
+                q.options.forEach(opt => {
+                    const selected = currentVal === opt.key ? "selected" : "";
+                    html += `<option value="${opt.key}" ${selected}>${opt.key}) ${opt.text}</option>`;
+                });
+                html += `</select></div>`;
+            } 
+            // 3. FILL IN THE BLANK
+            else if (q.type === "fitb") {
+                const currentVal = userAnswers[q.id] || "";
+                html += `
+                    <div class="pt-4">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Your Answer:</label>
+                        <input type="text" value="${currentVal}" oninput="saveAnswer(${q.id}, this.value.trim())" placeholder="Type your answer here..." class="w-full md:w-96 px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm shadow-sm">
+                    </div>
+                `;
+            } 
+            // 4. DRAG & DROP / REORDERING SEQUENCE (DND)
+            else if (q.type === "dnd") {
+                if (!userAnswers[q.id]) {
+                    userAnswers[q.id] = [...q.items];
+                }
+                const currentOrder = userAnswers[q.id];
+
+                html += `
+                    <div class="pt-2 space-y-3">
+                        <p class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-arrows-up-down mr-1 text-brand-500"></i> Use the Up/Down buttons or drag items to arrange them in correct chronological order:</p>
+                        <div id="dnd-list-${q.id}" class="space-y-2">
+                `;
+
+                currentOrder.forEach((item, itemIdx) => {
+                    html += `
+                        <div draggable="true" ondragstart="onDragStart(event, ${q.id}, ${itemIdx})" ondragover="onDragOver(event)" ondrop="onDrop(event, ${q.id}, ${itemIdx})" class="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl cursor-grab active:cursor-grabbing transition shadow-sm">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center shrink-0">${itemIdx + 1}</span>
+                                <span class="text-sm font-medium text-slate-800">${item}</span>
+                            </div>
+                            <div class="flex items-center space-x-1 shrink-0">
+                                <button type="button" onclick="moveDndItem(${q.id}, ${itemIdx}, -1)" ${itemIdx === 0 ? 'disabled class="opacity-30 cursor-not-allowed p-1.5 text-slate-400"' : 'class="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition"'}>
+                                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                                </button>
+                                <button type="button" onclick="moveDndItem(${q.id}, ${itemIdx}, 1)" ${itemIdx === currentOrder.length - 1 ? 'disabled class="opacity-30 cursor-not-allowed p-1.5 text-slate-400"' : 'class="p-1.5 text-slate-600 hover:bg-slate-200 rounded transition"'}>
+                                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            document.getElementById("prev-btn").style.display = idx === 0 ? "none" : "flex";
+            if (idx === questionsData.length - 1) {
+                document.getElementById("next-btn").classList.add("hidden");
+                document.getElementById("submit-exam-btn").classList.remove("hidden");
+            } else {
+                document.getElementById("next-btn").classList.remove("hidden");
+                document.getElementById("submit-exam-btn").classList.add("hidden");
+            }
+
+            renderQuestionPalette();
+        }
+
+        // --- SAVE ANSWER ---
+        function saveAnswer(qId, val) {
+            userAnswers[qId] = val;
+            renderQuestionPalette();
+        }
+
+        // --- DND / REORDERING HELPERS ---
+        let draggedIndex = null;
+        function onDragStart(e, qId, index) {
+            draggedIndex = { qId, index };
+            e.dataTransfer.effectAllowed = "move";
+        }
+
+        function onDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+        }
+
+        function onDrop(e, qId, targetIndex) {
+            e.preventDefault();
+            if (draggedIndex === null || draggedIndex.qId !== qId) return;
+
+            const sourceIndex = draggedIndex.index;
+            if (sourceIndex === targetIndex) return;
+
+            const list = userAnswers[qId];
+            const [movedItem] = list.splice(sourceIndex, 1);
+            list.splice(targetIndex, 0, movedItem);
+
+            userAnswers[qId] = list;
+            draggedIndex = null;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function moveDndItem(qId, index, direction) {
+            const list = userAnswers[qId];
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= list.length) return;
+
+            const temp = list[index];
+            list[index] = list[newIndex];
+            list[newIndex] = temp;
+
+            userAnswers[qId] = list;
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // --- NAVIGATION ---
+        function navigateQuestion(direction) {
+            const newIndex = currentQuestionIndex + direction;
+            if (newIndex >= 0 && newIndex < questionsData.length) {
+                loadQuestion(newIndex);
+            }
+        }
+
+        // --- SUBMISSION CONFIRMATION MODAL ---
+        function confirmSubmitExam() {
+            const answeredCount = Object.keys(userAnswers).filter(k => {
+                const val = userAnswers[k];
+                if (val === undefined || val === "") return false;
+                if (Array.isArray(val) && val.length === 0) return false;
+                return true;
+            }).length;
+            const unanswered = questionsData.length - answeredCount;
+            
+            const warningEl = document.getElementById("unanswered-warning");
+            if (unanswered > 0) {
+                warningEl.textContent = `Warning: You have ${unanswered} unanswered question(s). Are you sure you want to submit?`;
+                warningEl.className = "text-amber-600 font-semibold text-sm mt-1";
+            } else {
+                warningEl.textContent = "You have answered all 35 questions. Once submitted, your score report will be generated immediately.";
+                warningEl.className = "text-slate-600 text-sm mt-1";
+            }
+
+            document.getElementById("submit-modal").classList.remove("hidden");
+        }
+
+        function closeSubmitModal() {
+            document.getElementById("submit-modal").classList.add("hidden");
+        }
+
+        // --- EXECUTE SUBMISSION & SCORE CALCULATION ---
+        function executeSubmission() {
+            clearInterval(timerInterval);
+            closeSubmitModal();
+
+            let correctCount = 0;
+            questionsData.forEach(q => {
+                const userAns = userAnswers[q.id];
+                if (userAns === undefined || userAns === "") return;
+
+                if (q.type === "fitb") {
+                    const cleanUser = String(userAns).toLowerCase().trim();
+                    if (q.acceptableAnswers.some(a => a.toLowerCase() === cleanUser)) {
+                        correctCount++;
+                    }
+                } else if (q.type === "dnd") {
+                    // Check if array matches correctSequence exactly
+                    let isMatch = true;
+                    if (Array.isArray(userAns) && userAns.length === q.correctSequence.length) {
+                        for (let i = 0; i < userAns.length; i++) {
+                            if (userAns[i] !== q.correctSequence[i]) {
+                                isMatch = false;
+                                break;
+                            }
+                        }
+                    } else {
+                        isMatch = false;
+                    }
+                    if (isMatch) correctCount++;
+                } else {
+                    if (String(userAns).trim().toUpperCase() === String(q.correctAnswer).trim().toUpperCase()) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            const percentage = Math.round((correctCount / questionsData.length) * 100);
+            const passed = percentage >= 70;
+
+            document.getElementById("result-student-info").textContent = `${studentName} • ${studentEmail}`;
+            document.getElementById("score-number").textContent = `${correctCount} / ${questionsData.length}`;
+            document.getElementById("score-percentage").textContent = `${percentage}%`;
+
+            const badge = document.getElementById("score-badge");
+            if (passed) {
+                badge.textContent = "Passed / Proficient";
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold inline-block mt-1 bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else {
+                badge.textContent = "Needs Review / Retake Recommended";
+                badge.className = "px-4 py-1.5 rounded-full text-xs font-bold inline-block mt-1 bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            buildReviewList();
+
+            document.getElementById("screen-exam").classList.add("hidden");
+            document.getElementById("screen-results").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- BUILD DETAILED REVIEW LIST ---
+        function buildReviewList() {
+            const listContainer = document.getElementById("review-list-container");
+            listContainer.innerHTML = "";
+
+            questionsData.forEach((q, idx) => {
+                const userAns = userAnswers[q.id];
+                let isCorrect = false;
+
+                if (userAns !== undefined && userAns !== "") {
+                    if (q.type === "fitb") {
+                        const cleanUser = String(userAns).toLowerCase().trim();
+                        if (q.acceptableAnswers && q.acceptableAnswers.some(a => a.toLowerCase() === cleanUser)) {
+                            isCorrect = true;
+                        }
+                    } else if (q.type === "dnd") {
+                        let isMatch = true;
+                        if (Array.isArray(userAns) && userAns.length === q.correctSequence.length) {
+                            for (let i = 0; i < userAns.length; i++) {
+                                if (userAns[i] !== q.correctSequence[i]) { isMatch = false; break; }
+                            }
+                        } else { isMatch = false; }
+                        if (isMatch) isCorrect = true;
+                    } else {
+                        if (String(userAns).trim().toUpperCase() === String(q.correctAnswer).trim().toUpperCase()) {
+                            isCorrect = true;
+                        }
+                    }
+                }
+
+                let displayUserAns = userAns;
+                let displayCorrectAns = q.correctAnswer;
+
+                if (q.type === "mc" || q.type === "dropdown") {
+                    const matchedOpt = q.options.find(o => o.key === userAns);
+                    if (matchedOpt) displayUserAns = `${matchedOpt.key}) ${matchedOpt.text}`;
+                    else displayUserAns = "No Answer Provided";
+                    
+                    const correctOpt = q.options.find(o => o.key === q.correctAnswer);
+                    if (correctOpt) displayCorrectAns = `${correctOpt.key}) ${correctOpt.text}`;
+                } else if (q.type === "dnd") {
+                    displayUserAns = Array.isArray(userAns) ? userAns.map((item, i) => `${i+1}. ${item}`).join("<br>") : "No Answer Provided";
+                    displayCorrectAns = q.correctSequence.map((item, i) => `${i+1}. ${item}`).join("<br>");
+                } else if (q.type === "fitb") {
+                    displayUserAns = userAns || "No Answer Provided";
+                    displayCorrectAns = q.correctAnswer;
+                }
+
+                const cardBg = isCorrect ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30";
+                const iconColor = isCorrect ? "text-emerald-600 bg-emerald-100" : "text-rose-600 bg-rose-100";
+                const iconClass = isCorrect ? "fa-check" : "fa-xmark";
+
+                const card = document.createElement("div");
+                card.className = `rounded-xl border ${cardBg} p-6 space-y-3 print-card`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full ${iconColor} flex items-center justify-center font-bold text-sm shrink-0">
+                                <i class="fa-solid ${iconClass}"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">${q.part}</span>
+                                <h4 class="font-bold text-slate-900 text-sm md:text-base">Question ${idx + 1}: ${q.prompt}</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm pt-2 border-t border-slate-200/60">
+                        <div class="p-3 rounded-lg bg-white border border-slate-200">
+                            <span class="block text-xs font-semibold text-slate-400 uppercase">Your Answer</span>
+                            <div class="font-medium ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${displayUserAns}</div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-white border border-slate-200">
+                            <span class="block text-xs font-semibold text-slate-400 uppercase">Correct Answer</span>
+                            <div class="font-medium text-emerald-700">${displayCorrectAns}</div>
+                        </div>
+                    </div>
+
+                    <div class="text-xs md:text-sm text-slate-600 bg-white p-3.5 rounded-lg border border-slate-200">
+                        <strong class="text-slate-800 block mb-0.5"><i class="fa-solid fa-circle-info text-brand-500 mr-1"></i>Explanation:</strong>
+                        ${q.explanation}
+                    </div>
+                `;
+
+                listContainer.appendChild(card);
+            });
+        }
+
+        function scrollToReview() {
+            document.getElementById("detailed-review-section").scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
